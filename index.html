@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameBound Interactive | Solo Game Studio</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #0B0E14;
+            --bg-card: #131822;
+            --border-color: #232B3E;
+            --accent-cyan: #00E5FF;
+            --accent-blue: #0077FF;
+            --accent-gold: #FFD700;
+            --accent-green: #00FF88;
+            --text-main: #F0F4F8;
+            --text-muted: #8A99AD;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 14, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+            transition: color 0.2s;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(0, 229, 255, 0.08) 0%, rgba(11, 14, 20, 0) 70%);
+        }
+
+        .hero-tag {
+            font-family: var(--font-mono);
+            color: var(--accent-cyan);
+            background: rgba(0, 229, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .btn-donate {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: var(--accent-gold);
+        }
+
+        .btn-donate:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-google {
+            background: #FFFFFF;
+            color: #1F1F1F;
+            font-weight: 600;
+            border: 1px solid #DADCE0;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-google:hover {
+            background: #F8F9FA;
+            transform: translateY(-1px);
+        }
+
+        /* Divider inside Modal */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            margin-bottom: 1.2rem;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .divider span {
+            padding: 0 10px;
+        }
+
+        /* Section Commons */
+        section {
+            padding: 90px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--accent-cyan);
+        }
+
+        /* Games Filter & Grid */
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-cyan);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background: #1A2130;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card-img:hover::after {
+            content: '\f00e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            background: rgba(11, 14, 20, 0.7);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            background: #1A2232;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--accent-cyan);
+        }
+
+        /* Roadmap Kanban */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .roadmap-col {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .roadmap-header {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .roadmap-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        /* Membership Section */
+        .membership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .plan-card.featured {
+            border-color: var(--accent-cyan);
+            background: linear-gradient(180deg, rgba(0, 229, 255, 0.05) 0%, var(--bg-card) 100%);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent-cyan);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 1rem 0;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .plan-features li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li i {
+            color: var(--accent-cyan);
+        }
+
+        /* Donations Section Box */
+        .donation-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 900px;
+            margin: 3rem auto 0;
+            text-align: center;
+        }
+
+        .donation-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        .donation-box p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .donation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Devlog List & Search */
+        .devlog-search {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            margin-bottom: 1.5rem;
+            outline: none;
+        }
+
+        .devlog-search:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .devlog-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .devlog-date {
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Community / Discord Section */
+        .community-box {
+            background: linear-gradient(135deg, #5865F2, #2B2D31);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #FFF;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 14, 20, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 460px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-cyan);
+        }
+
+        .modal h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .lightbox-img {
+            width: 100%;
+            height: 400px;
+            background: #1A2130;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer Links */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-nav {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        .footer-nav button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .footer-nav button:hover {
+            color: var(--accent-cyan);
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .socials a:hover {
+            color: var(--accent-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo">
+                <i class="fa-solid fa-cube" style="color: var(--accent-cyan)"></i>
+                FrameBound <span>Interactive</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#games">GAMES</a></li>
+                <li><a href="#roadmap">ROADMAP</a></li>
+                <li><a href="#membership">MEMBERSHIPS</a></li>
+                <li><a href="#devlog">DEVLOGS</a></li>
+                <li><a href="#community">COMMUNITY</a></li>
+                <li><button class="btn btn-primary" onclick="openModal('accountModal')"><i class="fa-solid fa-user-plus"></i> Account</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-tag"><i class="fa-solid fa-code"></i> SOLO INDIE GAME DEVELOPER</div>
+            <h1>Crafting High-Octane<br>Indie Experiences</h1>
+            <p>FrameBound Interactive is a solo indie studio focused on fluid mechanics, stylized combat, and responsive gameplay.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openModal('accountModal')"><i class="fa-solid fa-user-plus"></i> Join Playtest / Sign Up</button>
+                <a href="#membership" class="btn btn-secondary"><i class="fa-solid fa-heart"></i> Support ($3/mo)</a>
+                <button class="btn btn-donate" onclick="openModal('donateModal')"><i class="fa-solid fa-mug-hot"></i> Tip Developer</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Games Section with Filter -->
+    <section id="games">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Featured Projects</h2>
+            
+            <!-- Category Filter Buttons -->
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterGames('all', this)">All Projects</button>
+                <button class="filter-btn" onclick="filterGames('action', this)">2D Action</button>
+                <button class="filter-btn" onclick="filterGames('prototype', this)">Prototypes</button>
+            </div>
+
+            <div class="grid">
+                
+                <!-- Game Card 1 -->
+                <div class="card" data-category="action">
+                    <div class="card-img" onclick="openLightbox('Project Alpha Preview', 'High-res gameplay showcase showing combo animations and dynamic physics.')">[ Click to View Screenshots ]</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Project: Title Here</h3>
+                        <p class="card-desc">A fast-paced 2D action side-scroller featuring precise movement, combo chaining, and stylized animations.</p>
+                        <div class="tags">
+                            <span class="tag">Godot / GameMaker</span>
+                            <span class="tag">2D Action</span>
+                            <span class="tag">In Development</span>
+                        </div>
+                        <button onclick="openModal('accountModal')" class="btn btn-secondary" style="width: 100%; justify-content: center;">Sign Up for Alpha Build</button>
+                    </div>
+                </div>
+
+                <!-- Game Card 2 -->
+                <div class="card" data-category="prototype">
+                    <div class="card-img" onclick="openLightbox('Dash Physics Prototype', 'Experimental canvas showcasing directional dash vector mechanics.')">[ Click to View Screenshots ]</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Experimental Prototype</h3>
+                        <p class="card-desc">A mechanic exploration focusing on directional dash physics and dynamic particle combat effects.</p>
+                        <div class="tags">
+                            <span class="tag">Prototype</span>
+                            <span class="tag">Web Build</span>
+                        </div>
+                        <button onclick="openModal('accountModal')" class="btn btn-secondary" style="width: 100%; justify-content: center;">Create Account to Play</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Roadmap Section (Kanban Style) -->
+    <section id="roadmap">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-list-check"></i> Development Roadmap</h2>
+            <div class="roadmap-grid">
+                <div class="roadmap-col">
+                    <div class="roadmap-header"><span>IN PROGRESS</span> <i class="fa-solid fa-spinner"></i></div>
+                    <div class="roadmap-item"><b>Combat Combo Logic:</b> Implementing frame-cancel mechanics for sword attacks.</div>
+                    <div class="roadmap-item"><b>UI Health System:</b> Custom shader-based health and energy bars.</div>
+                </div>
+                <div class="roadmap-col">
+                    <div class="roadmap-header"><span>UP NEXT</span> <i class="fa-solid fa-clock"></i></div>
+                    <div class="roadmap-item"><b>Boss AI Behavior:</b> Multi-phase combat pattern state machines.</div>
+                    <div class="roadmap-item"><b>Audio System:</b> Dynamic music transitions during combat encounters.</div>
+                </div>
+                <div class="roadmap-col">
+                    <div class="roadmap-header"><span>COMPLETED</span> <i class="fa-solid fa-check-circle" style="color: var(--accent-green)"></i></div>
+                    <div class="roadmap-item"><b>Directional Dash:</b> Precise 8-way dash with particle trails.</div>
+                    <div class="roadmap-item"><b>Website & Auth:</b> Playtester account portal and Google SSO.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership & Donation Section -->
+    <section id="membership">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-heart"></i> Developer Memberships</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: -1.5rem auto 3rem;">Support independent game development directly! Choose a free tester tier or become an official supporter.</p>
+            
+            <div class="membership-grid">
+                <div class="plan-card">
+                    <div>
+                        <h3>Playtester</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.3rem;">Free forever access</p>
+                        <div class="plan-price">$0 <span>/ month</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Public playtest access</li>
+                            <li><i class="fa-solid fa-check"></i> Standard devlog updates</li>
+                            <li><i class="fa-solid fa-check"></i> Community Discord access</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-secondary" onclick="openModal('accountModal', 'Free')" style="width: 100%; justify-content: center;">Sign Up Free</button>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="plan-badge">POPULAR</div>
+                    <div>
+                        <h3>Core Supporter</h3>
+                        <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-top: 0.3rem;">Direct studio patron</p>
+                        <div class="plan-price">$3 <span>/ month</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> <b>Exclusive early alpha builds</b></li>
+                            <li><i class="fa-solid fa-check"></i> Private behind-the-scenes devlogs</li>
+                            <li><i class="fa-solid fa-check"></i> Special Supporter Discord role</li>
+                            <li><i class="fa-solid fa-check"></i> In-game credits mention</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('accountModal', 'Supporter')" style="width: 100%; justify-content: center;">Join for $3/mo</button>
+                </div>
+            </div>
+
+            <div class="donation-box" id="donate">
+                <h3><i class="fa-solid fa-mug-hot"></i> Optional One-Time Support</h3>
+                <p>No monthly commitment required! If you enjoy my games or devlogs and simply want to drop a tip, it helps fuel future updates and assets.</p>
+                <div class="donation-buttons">
+                    <button class="btn btn-donate" onclick="triggerDonation(5)"><i class="fa-solid fa-coffee"></i> Tip $5</button>
+                    <button class="btn btn-donate" onclick="triggerDonation(10)"><i class="fa-solid fa-bolt"></i> Tip $10</button>
+                    <button class="btn btn-secondary" onclick="openModal('donateModal')"><i class="fa-solid fa-hand-holding-dollar"></i> Custom Amount</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Searchable Devlog & Patch Notes Section -->
+    <section id="devlog">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-terminal"></i> Devlogs & Patch Notes</h2>
+            
+            <input type="text" id="devlogSearch" class="devlog-search" placeholder="Search devlogs by keyword (e.g., Godot, Physics, Alpha)..." onkeyup="filterDevlogs()">
+            
+            <div id="devlogList">
+                <div class="devlog-item">
+                    <div>
+                        <h4 style="font-size: 1.1rem;">Patch v0.1.2: Movement Refinement & Dash Physics</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Tuned air friction, added coyote time jumping, and integrated directional dash particle feedback.</p>
+                    </div>
+                    <div class="devlog-date">2026.08.07</div>
+                </div>
+
+                <div class="devlog-item">
+                    <div>
+                        <h4 style="font-size: 1.1rem;">Solo Developer Launch & Core Prototyping</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Establishing engine pipelines, setting up movement physics, and building out the account portal for early playtesters.</p>
+                    </div>
+                    <div class="devlog-date">2026.08.01</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community">
+        <div class="container">
+            <div class="community-box">
+                <i class="fa-brands fa-discord" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Join the Community Discord</h2>
+                <p style="max-width: 500px; margin: 0 auto 1.5rem; opacity: 0.9;">Chat directly with the developer, leave playtest feedback, and vote on upcoming feature roadmaps.</p>
+                <a href="https://discord.com" target="_blank" class="btn btn-primary"><i class="fa-brands fa-discord"></i> Join Discord Server</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Modal -->
+    <div class="modal-overlay" id="accountModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('accountModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3>Create Account</h3>
+            <p>Register an account to join early playtests, track updates, and access playable builds.</p>
+
+            <button class="btn btn-google" onclick="handleGoogleSignIn()">
+                <i class="fa-brands fa-google"></i> Continue with Google
+            </button>
+
+            <div class="divider">
+                <span>OR SIGN UP WITH EMAIL</span>
+            </div>
+
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>MEMBERSHIP TIER</label>
+                    <select id="tierSelect">
+                        <option value="Free">Free Playtester ($0/mo)</option>
+                        <option value="Supporter">Core Supporter ($3/mo)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>USERNAME</label>
+                    <input type="text" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Donation Modal -->
+    <div class="modal-overlay" id="donateModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('donateModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3>Tip the Developer</h3>
+            <p>Your support is completely optional and deeply appreciated! It goes directly toward art assets, sound, and development tools.</p>
+            <form onsubmit="handleCustomDonation(event)">
+                <div class="form-group">
+                    <label>DONATION AMOUNT ($ USD)</label>
+                    <input type="number" id="customAmount" min="1" placeholder="5.00" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label>YOUR NAME / HANDLE (OPTIONAL)</label>
+                    <input type="text" placeholder="Anonymous Developer">
+                </div>
+                <button type="submit" class="btn btn-donate" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                    <i class="fa-solid fa-heart"></i> Complete Tip
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="modal-overlay" id="lightboxModal">
+        <div class="modal lightbox-modal">
+            <button class="modal-close" onclick="closeModal('lightboxModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="lightboxTitle">Project Preview</h3>
+            <div class="lightbox-img">[ Gameplay Media Preview Container ]</div>
+            <p id="lightboxDesc" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('privacyModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3>Privacy Policy</h3>
+            <p>Last updated: August 2026</p>
+            <div class="privacy-text" style="color: var(--text-muted); font-size: 0.85rem;">
+                <p>FrameBound Interactive collects minimal information required to manage alpha playtests and build distribution (username, email, or OAuth data). Payments and logins are secured by third-party processors. You can request data deletion anytime.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://itch.io" target="_blank" title="Itch.io"><i class="fa-brands fa-itch-io"></i></a>
+                <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2026 FrameBound Interactive. Developed by a solo creator.</p>
+            <div class="footer-nav">
+                <button onclick="openModal('privacyModal')">Privacy Policy</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        function openModal(modalId, plan) {
+            document.getElementById(modalId).classList.add('active');
+            if (plan) {
+                const select = document.getElementById('tierSelect');
+                if (select) select.value = plan;
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function openLightbox(title, desc) {
+            document.getElementById('lightboxTitle').innerText = title;
+            document.getElementById('lightboxDesc').innerText = desc;
+            openModal('lightboxModal');
+        }
+
+        function filterGames(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.grid .card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterDevlogs() {
+            const input = document.getElementById('devlogSearch').value.toLowerCase();
+            const items = document.querySelectorAll('#devlogList .devlog-item');
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(input) ? 'flex' : 'none';
+            });
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const tier = document.getElementById('tierSelect').value;
+            alert(tier === 'Supporter' ? 'Redirecting to $3/mo checkout!' : 'Account registered as Free Playtester!');
+            closeModal('accountModal');
+        }
+
+        function triggerDonation(amount) {
+            alert(`Initiating $${amount} optional tip!`);
+        }
+
+        function handleCustomDonation(e) {
+            e.preventDefault();
+            const amount = document.getElementById('customAmount').value;
+            alert(`Redirecting to payment checkout for $${amount}!`);
+            closeModal('donateModal');
+        }
+
+        function handleGoogleSignIn() {
+            alert('Google Single Sign-On initiated!');
+            closeModal('accountModal');
+        }
+
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
